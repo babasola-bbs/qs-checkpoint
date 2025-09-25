@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+
+  node-service:
+    build: ./node-service
+    ports:
+      - "4000:4000"
+
+  java-service:
+    build: ./java-service
+    ports:
+      - "8080:8080"
+
+  python-service:
+    build: ./python-service
+    ports:
+      - "8000:8000"
+
+  php-service:
+    build: ./php-service
+    ports:
+      - "9000:80"
+
+  csharp-service:
+    build: ./csharp-service
+    ports:
+      - "5000:5000"
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - node-service
+      - java-service
+      - python-service
+      - php-service
+      - csharp-service
